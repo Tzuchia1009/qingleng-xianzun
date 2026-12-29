@@ -42,7 +42,7 @@ Object.assign(ui,{close:closePanel,return:()=>run(backAction||'close'),yes:()=>c
 const key='jade.drama.2.',read=k=>{try{return k in temp?temp[k]:JSON.parse(localStorage.getItem(key+k))}catch{return temp[k]}}
 let storageOK=true
 function write(k,v){try{localStorage.setItem(key+k,JSON.stringify(v));delete temp[k]}catch{temp[k]=structuredClone(v);if(storageOK)say('無法寫入此瀏覽器，離開前請匯出存檔碼');storageOK=false}}
-const blank=()=>({v:2,peak:0,response:null,oldWord:null,name:'雲初',avatar:0,jade:120,bond:10,xp:0,complete:0,c:0,p:0,picks:[],routes:[],ends:[],cards:{},stars:[],letters:[],gifts:[2,0,0],suit:0,owns:[],best:[0,0,0,0],day:{},seen:[],started:false,saved:Date.now()})
+const blank=()=>({v:2,peak:0,response:null,oldWord:null,name:'雲初',avatar:0,jade:120,bond:10,xp:0,complete:0,c:0,p:0,picks:[],routes:[],ends:[],cards:{},realmStars:Array(36).fill(0),stars:[],letters:[],gifts:[2,0,0],suit:0,owns:[],best:[0,0,0,0],day:{},seen:[],started:false,saved:Date.now()})
 function clean(x){
  if(!x||typeof x!=='object')throw Error()
  let a=blank()
@@ -55,8 +55,9 @@ function clean(x){
  for(let k of ['jade','peak','xp','bond','c','complete','p'])a[k]=num(x[k])
  if(Number.isInteger(x.response)&&x.response>=0&&x.response<3&&chapters[a.c].lines[a.p][0]==='?')a.response=x.response;if(x.oldWord!=null)a.oldWord=num(x.oldWord,3);a.name=String(x.name||'雲初').trim().slice(0,10)||'雲初';a.suit=num(x.suit,6);a.avatar=num(x.avatar,3);a.saved=num(x.saved,9e14);a.started=!!x.started
  for(let k of ['picks','gifts','best'])if(Array.isArray(x[k]))a[k]=Array.from({length:{picks:5,gifts:3,best:4}[k]},(_,i)=>k==='picks'&&x[k][i]==null?null:num(x[k][i],k==='picks'?2:9999))
- for(let [k,len] of Object.entries({ends:3,stars:30,letters:16,seen:40,owns:6,routes:15}))if(Array.isArray(x[k]))a[k]=uniq(x[k].filter(i=>Number.isInteger(i)&&i>=0&&i<len))
+ for(let [k,len] of Object.entries({ends:3,stars:words.length,letters:16,seen:40,owns:6,routes:15}))if(Array.isArray(x[k]))a[k]=uniq(x[k].filter(i=>Number.isInteger(i)&&i>=0&&i<len))
  for(let w of words){let t=x.cards[w.id];if(t)a.cards[w.id]={due:num(t.due,9e14),level:num(t.level,6),wrong:num(t.wrong)}}
+ a.realmStars=Array.from({length:36},(_,i)=>num(x.realmStars?.[i],3))
  if(x.day?.date===today())a.day={date:today(),claims:num(x.day.claims,15),wins:num(x.day.wins),touch:num(x.day.touch,7),review:num(x.day.review)}
  return a
 }
@@ -129,7 +130,7 @@ panel.addEventListener('cancel',e=>{e.preventDefault();run(backAction||'close')}
 panel.addEventListener('click',e=>{if(e.target===panel){let r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closePanel()}})
 document.addEventListener('keydown',e=>{
  if(panel.open||e.repeat||/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName))return
- if(e.key==='Escape'&&screen!=='home')run(screen==='tower'?'quitFloor':screen==='game'?'leave':'home')
+ if(e.key==='Escape'&&screen!=='home')run(screen==='tower'?'quitFloor':screen==='game'?($('.realmBattle')?'exitRealm':'leave'):'home')
  if(['Enter',' ','ArrowRight'].includes(e.key)&&$('.nextline')){e.preventDefault();$('.nextline').click()}
 })
 function atmosphere(){

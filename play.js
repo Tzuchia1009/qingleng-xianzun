@@ -1,12 +1,17 @@
-let G,filter='all',query='',rev,wordBack=''
+let G,scope=-1,filter='all',query='',rev,wordBack=''
 const reward=()=>{S.jade+=15;S.xp+=20;day().wins++}
 function arena(){
- modal('試煉秘境',`<div class="tabs">${b('arena','自由試煉','active')}${b('review','回想複習')}</div>
+ modal('試煉秘境',`<div class="tabs">${b('arena','自由試煉','active')}${b('realms','三十六境')}${b('review','回想複習')}</div>
  ${b('climb',pic('x20')+'<div>無盡天梯<small>四式混戰　·　最高 '+S.peak+' 層</small></div>'+ico('next'),'climb')}<div class="gallery games">${games.map((v,i)=>b('choose:'+i,pic('x'+[3,1,2,0][i]+[1,0,0,3][i])+'<div><strong>'+v+'</strong>'+note(rules[i])+'<small>最高連擊　'+S.best[i]+'</small></div>')).join('')}</div>${note('自由試煉可預習任一章。每回合完成可得 15 靈玉與 20 修為。三連擊以上另有靈玉獎勵。')}`,'','wide')
 }
 const pool=(c)=>words.filter(w=>c===5||w.c===c)
+function lessonSelect(id,all){
+ const opt=(k,t)=>'<option value="'+k+'" '+(all&&k===scope?'selected':'')+'>'+t+'</option>'
+ const chaptersList=all?opt(-1,'全卷')+opt(-2,'五章主線'):''
+ return '<select class="lessonSelect" aria-label="選擇單字主題" id="'+id+'">'+chaptersList+worlds.map(([t],i)=>'<optgroup label="'+t+'">'+(all?opt(-3-i,t+'全區'):'')+lessonNames.slice(i*6,i*6+6).map((s,j)=>opt(6+i*6+j,s)).join('')+'</optgroup>').join('')+'</select>'
+}
 function choose(m){
- modal(games[m],chapters.map((ch,i)=>line('<span>'+chLabel(i)+'　'+ch.title+'</span>',btn('free:'+m+':'+i,'挑戰'))).join('')+`<div class="actions">${go('free:'+m+':5','全卷隨機')}</div>`,'arena','compact')
+ modal(games[m],chapters.map((ch,i)=>line('<span>'+chLabel(i)+'　'+ch.title+'</span>',btn('free:'+m+':'+i,'挑戰'))).join('')+`<h4>三十六境 · 主題加練</h4><div class="row">${lessonSelect('lesson',false)}${btn('playLesson:'+m,'挑戰')}</div><div class="actions">${go('free:'+m+':5','全卷隨機')}</div>`,'arena','compact')
 }
 function play(m,c,storyMode=false){
  silence()
@@ -19,7 +24,7 @@ function play(m,c,storyMode=false){
 }
 function gameframe(content){
  const g=G
- app.innerHTML=bar(games[g.m],g.storyMode?chapters[g.c].title:'試煉秘境',`<div class="tools">${musicButton()}${round('how','history','玩法說明')}</div>`,'leave')+`<div class="centerplay"><div class="mentor"><small>玄 淵　·　${suits[g.storyMode?g.c:[3,1,2,0][g.m]]}</small><p>${g.combo>=3?'「這一招，連我都想向你討教。」':['「兩端靈脈，相合便能解印。」','「火候交給我。你來定次序。」','「閉眼。聽劍落在哪裡。」','「記不得就慢慢來。我等你。」'][g.m]}</p></div><section class="battle">
+ app.innerHTML=bar(games[g.m],g.storyMode?chapters[g.c].title:g.c>=6?chLabel(g.c):'試煉秘境',`<div class="tools">${musicButton()}${round('how','history','玩法說明')}</div>`,'leave')+`<div class="centerplay"><div class="mentor"><small>玄 淵　·　${suits[g.storyMode?g.c:[3,1,2,0][g.m]]}</small><p>${g.combo>=3?'「這一招，連我都想向你討教。」':['「兩端靈脈，相合便能解印。」','「火候交給我。你來定次序。」','「閉眼。聽劍落在哪裡。」','「記不得就慢慢來。我等你。」'][g.m]}</p></div><section class="battle">
  <div class="row"><span>${g.done} / ${g.list.length}　${g.m?'進度':'靈脈'}</span><b id="combo">連擊 × ${g.combo}</b></div>${meter(g.done/g.list.length*100)}
  <div class="sealbar" aria-hidden="true">${g.list.map((w,i)=>'<i class="'+(i<g.done?'lit':'')+'"></i>').join('')}</div>${content}<div id="feedback"  aria-live="polite"></div></section></div>`
 }
@@ -96,11 +101,12 @@ function result(){
 }
 function book(){
  let row=`<div class="tabs">${['全部','已收錄','收藏','錯題'].map((v,i)=>b('filter:'+i,v,['all','get','fav','err'][i]===filter?'active':'')).join('')}</div>`
- modal('玉簡圖鑑',line('已收錄　'+learned().length+' / 30',go('review','複習 '+due().length+' 詞'))+meter(learned().length/30*100)+row+`<input placeholder="搜尋英文、中文或搭配詞" aria-label="搜尋玉簡" id="query" value="${esc(query)}"><div id="wordlist"></div>`,'','wide')
+ modal('玉簡圖鑑',line('已收錄　'+learned().length+' / '+words.length,go('review','複習 '+due().length+' 詞'))+meter(learned().length/words.length*100)+row+`<div class="queryLine">${lessonSelect("scope",true)}<input placeholder="搜尋單字或搭配詞" aria-label="搜尋玉簡" id="query" value="${esc(query)}"></div><div id="wordlist"></div>`,'','wide')
+ $('#scope').onchange=e=>{scope=+e.target.value;listWords()}
  $('#query').oninput=e=>{query=e.target.value;listWords()};listWords()
 }
 function listWords(){
- let res=words.filter(w=>(filter==='all'||filter==='get'&&S.cards[w.id]||filter==='fav'&&S.stars.includes(w.id)||filter==='err'&&S.cards[w.id]?.wrong)&&[w.en,w.zh,w.pair].join(' ').toLowerCase().includes(query.toLowerCase().trim()))
+ let res=words.filter(w=>(scope===-1||scope===-2&&w.c<5||scope<=-3&&Math.floor((w.c-6)/6)===-scope-3||scope===w.c)&&(filter==='all'||filter==='get'&&S.cards[w.id]||filter==='fav'&&S.stars.includes(w.id)||filter==='err'&&S.cards[w.id]?.wrong)&&[w.en,w.zh,w.pair].join(' ').toLowerCase().includes(query.toLowerCase().trim()))
  let legacy=S.oldWord!=null&&['all','get'].includes(filter)&&'delegate 委派'.includes(query.toLowerCase().trim())?'<p class="letter">舊卷　delegate · 委派<br>delegate a task to someone<br><small>舊版熟練度 '+S.oldWord+'/3　新卷對照 entrust</small></p>':''
  $('#wordlist').innerHTML=legacy+res.map(w=>`<div class="wordrow">${round('say:'+w.id,'voice','播放 '+w.en)}${b('details:'+w.id,`<b>${w.en}</b> <span>${w.zh}</span><small>${chLabel(w.c)} · ${level(w.id)}</small>`,'grow')}${star(w.id)}</div>`).join('')||note('沒有符合條件的玉簡。')
 }
@@ -129,7 +135,7 @@ function flash(){
  modal('主動回想　'+(r.pos+1)+' / '+r.list.length,`${meter((r.pos+1)/r.list.length*100)}<div class="flash"><small>${chLabel(w.c)}　·　${w.pos}</small><h3>${w.zh}</h3>${r.flip?b('say:'+w.id,ico('voice')+w.en,'speak')+'<p>'+w.ex+'</p>'+note(w.tw):'<p>回想英文怎麼說</p>'}</div><div class="actions">${r.flip?btn('rate:0','還不熟')+go('rate:1','記得'):go('flip','翻開玉簡')}</div>`,'review','compact')
  if(r.flip&&pref.auto)speak(w.id)
 }
-Object.assign(ui,{arena,choose,free:(m,c)=>play(+m,+c),link:pair,hear,answer:(i,el)=>answer(+i===G.target.id,el),
+Object.assign(ui,{arena,choose,playLesson:m=>play(+m,+$('#lesson').value),free:(m,c)=>play(+m,+c),link:pair,hear,answer:(i,el)=>answer(+i===G.target.id,el),
  how:()=>modal(games[G.m],'<p>'+rules[G.m]+'</p>'+note('每題都可重試，不消耗靈玉。'),'','compact'),
  leave:()=>G.paid?(G.storyMode?story():ui.arenaHome()):ask('離開試煉','本輪連擊將重置，已收錄的玉簡會保留。',()=>G.storyMode?story():ui.arenaHome()),
  hint:()=>{let g=G;if(g.m===2){$('#listenText').textContent=g.target.zh;return}let k=g.typed.findIndex((i,j)=>g.bank[i]!==g.solution[j]);say(k>=0?'請檢查第 '+(k+1)+' 格':g.solution[g.typed.length]||'已完成，請提交')},

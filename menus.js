@@ -4,7 +4,7 @@ function refresh(){if(screen==='home')home();else if(screen==='room')room();else
 function profile(){
  avatar=S.avatar
  modal('道友小傳',`<div class="avatars">${[0,1,2,3].map((i)=>b('avatar:'+i,face(i),i===avatar?'active':'','頭像 '+(i+1))).join('')}</div><label>道號<input id="username" maxlength="8" value="${esc(S.name)}"></label>
- ${line('修為　'+S.xp,'好感　'+S.bond)}${line('收錄　'+learned().length+' / 30','結局　'+S.ends.length+' / 3')}
+ ${line('修為　'+S.xp,'好感　'+S.bond)}${line('收錄　'+learned().length+' / '+words.length,'結局　'+S.ends.length+' / 3')}
  ${note('每 100 修為提升一個境界，600 修為可飛升。道號會出現在劇情中。')}
  <div class="actions">${btn('saves','存檔管理')}${go('rename','保存')}</div>`,'','compact')
 }
@@ -13,7 +13,7 @@ function settings(){
  modal('設定',opts.map(([k,t])=>line(t,b('pref:'+k,pref[k]?'開啟':'關閉','switch '+(pref[k]?'on':''),t,'aria-pressed="'+!!pref[k]+'"'))).join('')+`<div class="pile">${go('saves','存檔與跨裝置轉移')}${btn('manual','玩法與素材來源')}</div>`,'','compact')
 }
 function summary(s){
- return `<div class="slot"><b>${chLabel(s.c)} · ${chapters[s.c].title}</b><small>${esc(s.name)}　玉簡 ${Object.keys(s.cards).length}　好感 ${s.bond}</small><small>${new Date(s.saved).toLocaleString('zh-TW',{hour12:false})}</small></div>`
+ return `<div class="slot"><b>${chLabel(s.c)} · ${chapters[s.c].title}</b><small>${esc(s.name)}　玉簡 ${Object.keys(s.cards).length}　好感 ${s.bond}</small><small>三十六境　${s.realmStars?.filter(Boolean).length||0} / 36 關</small><small>${new Date(s.saved).toLocaleString('zh-TW',{hour12:false})}</small></div>`
 }
 function saves(){
  let html=`<h4>自動存檔</h4>${line(summary(S),btn('reset','新旅程'))}<h4>手動存檔</h4>`
@@ -58,7 +58,7 @@ function extra(){
 }
 function finishExtra(){ep=null;home();extra();say('試讀至此')}
 function manual(){
- modal('遊玩指南與來源',`<h4>從仙山啟程</h4><p>開啟仙途後，點對話框或按空白鍵繼續。點金字查詞。已讀章節可重玩，每一章的三個選擇會解鎖三種信件。第五章決定結局。</p><h4>洞府與複習</h4><p>輕觸髮間、臉頰與心口，或用靈玉兌換禮物。圖鑑可查詞與收藏。主動回想採自評，試煉會記錄作答。進度保存在本機，清除瀏覽資料前請先匯出。</p>
+ modal('遊玩指南與來源',`<h4>從仙山啟程</h4><p>開啟仙途後，點對話框或按空白鍵繼續。點金字查詞。已讀章節可重玩，每一章的三個選擇會解鎖三種信件。第五章決定結局。</p><h4>三十六境</h4><p>五區各六個主題，每關可先預習六詞。集齊一區六枚通關印，就能挑戰守境戰。拿下五場守境戰，開啟終試。每關保留最高星數，進度可隨存檔碼轉移。</p><h4>洞府與複習</h4><p>輕觸髮間、臉頰與心口，或用靈玉兌換禮物。圖鑑可查詞與收藏。主動回想採自評，試煉會記錄作答。進度保存在本機，清除瀏覽資料前請先匯出。</p>
  <div class="legal">${window.credits||''}</div>`,'settings')
 }
 Object.assign(ui,{profile,avatar:i=>{avatar=+i;document.querySelectorAll('.avatars button').forEach((el,j)=>el.classList.toggle('active',j===avatar))},

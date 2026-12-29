@@ -82,3 +82,36 @@ body:is([data-mode=room],[data-mode=story])>#message{bottom:auto;top:18%}
 @media(max-aspect-ratio:1/1){body[data-mode=ending].hidden #scene,body[data-mode=story].hidden #scene{height:100%;background:#061d22}body.hidden #scene:not([data-art=home]) img{object-fit:contain}}
 @media(max-width:370px){.head .tools{gap:6px}.tools .stat{font-size:12px;padding-inline:18px 5px}.head .orb{width:31px;height:31px}}
 @media(orientation:portrait) and (max-width:540px){.head .identity b{max-width:4em}.stat{max-width:17vw}}
+
+.queryLine{display:grid;grid-template-columns:40% 1fr;gap:7px}.queryLine input{min-width:0}.lessonSelect{font:400 16px/1.4 var(--sans);border:1px solid var(--line);color:var(--ivory);background:#0b2730;border-radius:6px;width:100%;padding:9px 4px;min-height:44px}
+@media(min-width:681px) and (max-height:840px){.wide .realmBanner img{height:108px}.wide .realmTile{padding-block:7px}.wide .realmTabs{margin:2px auto 10px}.wide .realmTiles{gap:7px}.wide .lastRealm{padding-block:4px;margin-top:7px}.wide .realmStats{margin-top:2px}}
+.realmBanner,.realmQuote,.realmLetter{display:flex;align-items:center;position:relative;background:linear-gradient(110deg,#0b3439,#071921);border:1px solid var(--line);border-radius:8px;overflow:hidden;text-align:left}
+.realmBanner img,.realmQuote img,.realmLetter img{width:41%;height:148px;object-fit:cover;object-position:50% 25%;mask-image:linear-gradient(90deg,#000 68%,transparent)}
+.realmBanner>div{padding:10px 16px 10px 3px}.realmBanner h3{font-size:27px;color:var(--gold);letter-spacing:.18em}.realmBanner p,.realmQuote p,.realmLetter p{font-size:15px;line-height:1.65;color:#f8f3df;margin:4px 0}.realmQuote p,.realmLetter p{padding:10px 14px 10px 2px}.realmLetter img{height:182px}
+.realmTabs button{font-size:16px}.realmTiles,.realmPreview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.realmTile,.realmPreview button,.lastRealm,.memoryCard{padding:12px;background:linear-gradient(128deg,#184447,#0b2831);border:1px solid #c2c89057;border-radius:6px;text-align:left;justify-content:start;gap:13px}
+.realmTile span,.realmPreview span{display:grid}.realmTile small,.realmPreview small{font-size:13px;letter-spacing:.04em}.realmTile strong{font-size:18px;font-weight:700;letter-spacing:.075em}
+.realmTile em{color:var(--gold);font:italic 20px Georgia;padding-right:10px;border-right:1px solid var(--line)}
+.realmTile .rStars,.rStars{display:flex;align-items:center;gap:2px;font-size:18px;color:#537174;line-height:1.2}.rStars i{font-style:normal}.rStars .lit{color:#ffdc87;text-shadow:0 0 6px #ffd27b88}
+.realmTile .rStars,.realmTile svg,.lastRealm small,.lastRealm .rStars{margin-left:auto}
+.realmTile.guard{grid-column:1/-1;background:linear-gradient(120deg,#263e40,#193435);border-color:#dabc715c}.realmTile.guard>span:first-of-type{display:flex;align-items:center;gap:14px}.realmTile.locked{color:#d4d9cf}
+.lastRealm{margin-top:10px;width:100%;padding:8px 18px 8px 9px;background:linear-gradient(110deg,#463638,#2b2631);border-color:#f0c67d88;color:var(--gold);font-size:18px;letter-spacing:.1em}.lastRealm .item{width:44px}.lastRealm small{letter-spacing:0}
+.realmStats{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-size:14px;color:var(--gold)}
+.realmPreview{margin-top:12px}.realmPreview button{min-width:0;gap:8px;padding:10px}.realmPreview b{font:600 19px Georgia;color:var(--gold)}.realmPreview svg{color:var(--mint)}
+.realmBattle .prompt h3{margin:9px 0;line-height:1.45}.realmBattle .rgap{color:var(--mint)}.realmBattle #rHint{font-size:15px;color:#dbded3}.realmBattle #rHint:empty{display:none}
+.realmBattle>.row{gap:5px}.realmBattle>.row span{white-space:nowrap}.rResult{padding-top:10px;border-top:1px solid var(--line)}.rResult p{color:var(--ivory);line-height:1.6;margin:2px 0}.rResult p.note{color:#b3cec9;font-size:14px}.rResult strong{margin-right:10px}.rResult .textbtn{font-size:18px}
+.memoryGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.memoryCard{font-size:clamp(15px,1.4vw,20px);font-family:Georgia,var(--serif);min-height:62px;padding:8px 1px;justify-content:center;color:var(--gold);transition:background-color .25s}
+.memoryCard.back{background:linear-gradient(135deg,#2b5b57,#15353d 60%,#25514e);outline:1px solid #dbd29755;outline-offset:-5px}.memoryCard.done{opacity:.52;color:var(--mint)}.memoryCard.open{border-color:var(--gold);background:#27565b}
+.summaryR .rStars{justify-content:center;font-size:34px;gap:9px;margin-bottom:9px}.retrySet{display:flex;flex-wrap:wrap}.writeWord{text-align:center}.writeWord input{width:100%;max-width:330px;text-align:center;background-color:#031c23;border:1px solid var(--line);border-radius:5px;padding:10px;font-size:20px}.writeWord .actions{margin-top:10px}
+@media(hover:hover){.realmTile:hover,.realmPreview button:hover,.memoryCard.back:hover,.lastRealm:hover{border-color:var(--gold);filter:brightness(1.14)}}
+@media(max-width:680px){
+ nav .entry{font-size:clamp(11px,3.14vw,16px);letter-spacing:.015em}nav{padding-inline:1vw}
+ .realmTiles,.realmPreview{gap:7px}.realmTile{padding:8px;gap:7px;position:relative}.realmTile strong{letter-spacing:0;font-size:16px}.realmTile small{font-size:12px}.realmTile em{font-size:15px;padding-right:6px}.realmTile:not(.guard) .rStars{position:absolute;bottom:10px;right:7px;font-size:12px;gap:0}
+ .realmTile.guard>span:first-of-type{gap:8px}.realmTile.guard small{font-size:11px}.realmTile.guard .rStars{font-size:15px}.lastRealm{padding:6px 11px;gap:8px;font-size:16px}.lastRealm .item{width:36px}.lastRealm small{font-size:12px}
+ .realmBanner img,.realmQuote img{height:134px;width:42%}.realmBanner>div{padding:7px 8px 7px 0}.realmBanner small{font-size:11px}.realmBanner h3{font-size:20px}.realmBanner p,.realmQuote p,.realmLetter p{font-size:13px}
+ .realmTabs{margin-bottom:10px}.realmTabs button{font-size:14px;padding:6px 0;min-height:40px}
+ .realmPreview b{font-size:clamp(14px,4.1vw,18px)}.realmPreview button{gap:6px;padding:10px 7px}.realmPreview small{font-size:12px}.realmBattle>.row,.realmBattle #rHint{font-size:14px}
+ .memoryGrid{gap:6px}.memoryCard{font-size:clamp(12px,3.6vw,18px);min-height:53px}.rResult .textbtn{font-size:16px}
+}
+@media(max-width:390px){.realmTile{padding:8px 5px;gap:4px}.realmTile em{font-size:13px;padding-right:4px}.realmTile small{font-size:11px}.realmTile:not(.guard) .rStars{font-size:10px;right:5px}.realmPreview button{gap:4px;padding:9px 4px}.realmPreview svg{width:13px}.realmTile strong{font-size:15px}.realmBattle>.row{font-size:13px}}
+@media(max-height:500px) and (orientation:landscape){.memoryCard{min-height:38px;font-size:14px}.memoryGrid{gap:4px}}

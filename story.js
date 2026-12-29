@@ -1,5 +1,5 @@
 let ep=null,viewEnd=-1,look=1,chat='',viewLog=[],showRoute=0
-const chLabel=c=>'第'+ncn(c)+'章'
+const chLabel=c=>c>=6?'歷練 · '+lessonNames[c-6]:'第'+ncn(c)+'章'
 const countWords=i=>learned().filter(w=>w.c===i).length
 const jades=()=>b('shop',item(8)+S.jade+ico('plus',15),'stat','靈玉・珍寶閣')
 const hearts=()=>b('bond',item(9)+S.bond,'stat','好感與羈絆')
@@ -19,7 +19,7 @@ function home(){
  ${fancy(fin?'chapters':'start',fin?'再入仙途':S.started?'繼續修行':'開啟仙途')}</div>
  ${b('room','', 'heroTouch','前往玄淵洞府')}
  <aside>${entry(7,'daily','每日仙緣',ready())}${entry(6,'letters','仙鶴傳書',unread())}${entry(5,'shop','珍寶閣')}</aside>
- <nav aria-label="修行選單">${entry(0,'chapters','章回繪卷')}${entry(1,'arena','試煉秘境')}${entry(2,'room','仙尊洞府')}${entry(3,'book','玉簡圖鑑')}${entry(4,'review','溫故修行',due().length>0)}</nav>`
+ <nav aria-label="修行選單">${entry(0,'chapters','章回繪卷')}${entry(11,'realms','三十六境')}${entry(1,'arena','試煉秘境')}${entry(2,'room','仙尊洞府')}${entry(3,'book','玉簡圖鑑')}${entry(4,'review','溫故修行',due().length>0)}</nav>`
 }
 function episodes(){
  let entries=chapters.map((ch,i)=>b('chapter:'+i,`${pic(i===0?'x70':'x'+i+[0,0,0,1,1][i])}<div><small>${chLabel(i)}　·　${i<S.complete?'已通關':i===S.c&&S.started?'續讀':i>S.complete?'未開啟':'待啟程'}</small><h3>${ch.title}</h3>${note(ch.intro)}<small>玉簡　${countWords(i)} / 6</small></div>${ico(i>S.complete?'lock':'next')}`,'episode'+(i>S.complete?' dim':''))).join('')

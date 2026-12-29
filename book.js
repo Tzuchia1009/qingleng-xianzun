@@ -6,7 +6,7 @@ contract|ˈkɑːntrækt|n.|契約|sign a contract|Read the contract before you s
 promise|ˈprɑːmɪs|n.|承諾|keep a promise|I made a promise to bring you home.|我承諾過要帶你回家。|許諾用 make，守諾用 keep。
 rely|rɪˈlaɪ|v.|依靠|rely on someone|You can rely on me to keep your secret.|你可以放心讓我替你保守秘密。|rely 後加 on 再接依靠的對象。
 secret|ˈsiːkrət|n.|秘密|keep a secret|Can you keep a secret for me?|你可以替我保守秘密嗎？|秘密可以 keep，也可以 share。
-procrastinate|prəˈkræstəneɪt|v.|拖延|stop procrastinating|I procrastinate when I fear failure.|我害怕失敗時會拖延。|事情擱著不做，往往是自己在拖。
+procrastinate|prəˈkræstəneɪt|v.|拖延|tend to procrastinate|I procrastinate when I fear failure.|我害怕失敗時會拖延。|事情擱著不做，往往是自己在拖。
 entrust|ɪnˈtrʌst|v.|託付|entrust a task to someone|You can entrust this task to me.|你可以把這個任務託付給我。|entrust 強調信任。舊卷的 delegate 指委派職責，兩者都能接 a task to someone。
 urgent|ˈɝːdʒənt|adj.|緊急的|an urgent request|The letter is marked urgent.|這封信標著急件。|想到急件必須立刻處理。
 delay|dɪˈleɪ|n.|延誤|without delay|A short delay could cost us everything.|稍有延誤就可能讓我們失去一切。|without delay 指立即行動。
